@@ -56,7 +56,7 @@ struct Card: View {
                     .task {
                         guard p.controllerID != nil, p.charger == nil else { return }
                         while !Task.isCancelled {
-                            output = await Task.detached { [p] in p.outputText() }.value
+                            output = await Task.detached { [p] in p.outputText(short: true) }.value
                             try? await Task.sleep(for: .seconds(1))
                         }
                     }

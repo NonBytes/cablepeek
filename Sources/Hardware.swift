@@ -67,10 +67,11 @@ struct PortState {
     var devices: [Device] = []
     var screen: Screen?
     var controllerID: UUID?
-    func outputText() -> String? {
+    /// short: only the watts, for the card title next to the speed.
+    func outputText(short: Bool = false) -> String? {
         guard charger == nil, let controllerID, let w = Hardware.outputWatts(controllerID) else { return nil }
-        let value = max(0.1, w).formatted(.number.precision(.fractionLength(1)))
-        return L("Portausgang", "Port output", "端口输出") + (w < 0.1 ? " <" : " ") + value + " W"
+        let value = (w < 0.1 ? "<" : "") + max(0.1, w).formatted(.number.precision(.fractionLength(1))) + " W"
+        return short ? value : L("Portausgang", "Port output", "端口输出") + " " + value
     }
     var chargeText: String? {
         charger.map { c in
